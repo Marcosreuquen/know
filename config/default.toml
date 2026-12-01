@@ -1,0 +1,27 @@
+# Default know config.
+# Paths are resolved relative to this file's directory.
+
+knowledge_root = "../tests/fixtures"
+index_dir = "../.index-demo"
+
+exclude_files = ["INDICE.md"]
+chunk_max_tokens = 400
+
+embedding_engine = "sentence_transformer"
+embedding_model = "paraphrase-multilingual-MiniLM-L12-v2"
+
+vector_engine = "turbovec"
+bit_width = 4
+
+graph_file = "grafo.json"
+
+default_top_k = 10
+rrf_k = 60
+
+# Ranking tuning (see docs/decisions.md)
+title_boost = 8.0
+repo_boost = 3.0
+specific_max_df_ratio = 0.02
+
+api_host = "127.0.0.1"
+api_port = 8420

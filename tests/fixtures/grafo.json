@@ -1,0 +1,26 @@
+{
+  "meta": {"nodos": 3, "nota": "synthetic fixture, not a real corpus"},
+  "nodes": [
+    {"id": "widget-catalog-ms", "path": "widget-catalog-ms", "dominio": "catalogo"},
+    {"id": "widget-inventory-ms", "path": "widget-inventory-ms", "dominio": "catalogo"},
+    {"id": "widget-search-indexer", "path": "widget-search-indexer", "dominio": "busqueda"}
+  ],
+  "http_edges": [
+    {"from": "widget-catalog-ms", "to": "widget-inventory-ms"}
+  ],
+  "event_edges": [
+    {"from": "widget-catalog-ms", "to": "widget-inventory-ms", "via": "widget-created"}
+  ],
+  "exchanges": {
+    "widget-created": {
+      "publishers": ["widget-catalog-ms"],
+      "consumers": ["widget-inventory-ms", "widget-search-indexer"],
+      "flujo": "compra-widget"
+    },
+    "widget-deleted": {
+      "publishers": ["widget-catalog-ms"],
+      "consumers": ["widget-search-indexer"],
+      "flujo": ""
+    }
+  }
+}

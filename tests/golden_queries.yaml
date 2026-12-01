@@ -1,0 +1,11 @@
+# Small synthetic smoke evaluation; not a representative benchmark.
+- query: quién consume el evento widget-created
+  expect:
+    - path: EVENTOS.md
+      section: widget-created
+- query: widget-catalog-ms
+  expect:
+    - path: ARCHITECTURE.md
+- query: cómo funciona la compra de widget
+  expect:
+    - path: flujos/flujo-compra-widget.md
