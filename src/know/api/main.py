@@ -24,6 +24,9 @@ def create_app(config: Config) -> FastAPI:
         description="Local-first knowledge retrieval API — MVP over the markdown indexer.",
         version="0.1.0",
         lifespan=lifespan,
+        # FastAPI 0.165 passes positional arguments removed by OpenTelemetry
+        # 1.46. Disable its native log integration; regular server logs remain.
+        telemetry={"logs": False},
     )
     app.include_router(router)
     return app
